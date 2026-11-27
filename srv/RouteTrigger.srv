@@ -1,0 +1,5 @@
+htxgrrt_msgs/NavigationPlan navigation_plan
+htxgrrt_msgs/Route route
+---
+bool success
+string message
