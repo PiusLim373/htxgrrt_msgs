@@ -23,6 +23,10 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/RelocalizeTrigger.srv"
   "srv/RouteTrigger.srv"
   "srv/StringTrigger.srv"
+  # Used by tmms
+  "srv/FloatTrigger.srv"
+  "srv/POIPoseTrigger.srv"
+  "srv/PoseTrigger.srv"
   DEPENDENCIES geometry_msgs std_msgs)
 
 if(BUILD_TESTING)
