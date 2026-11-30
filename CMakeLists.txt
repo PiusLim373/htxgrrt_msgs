@@ -23,7 +23,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/RelocalizeTrigger.srv"
   "srv/RouteTrigger.srv"
   "srv/StringTrigger.srv"
-  # Used by tmms
+  # Not used by goaway yet
   "srv/FloatTrigger.srv"
   "srv/POIPoseTrigger.srv"
   "srv/PoseTrigger.srv"
