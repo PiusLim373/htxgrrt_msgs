@@ -1,3 +1,6 @@
+# stamp = publish time (5 Hz). frame_id = map.
+std_msgs/Header header
+htxgrrt_msgs/RobotInfo robot_info
 # Mirrors /amcl_pose, so this is the MAP frame and is planar (z and roll/pitch are 0).
 # Reads as the map origin until amcl first publishes. Bags recorded before 2026-09 carry
 # the B2's own odom pose in this field instead.
@@ -7,10 +10,18 @@ string robot_mode
 string navigation_state
 bool is_paused
 string localization_status
-string current_map
+# map_id (uuid) of the loaded map, '' before the first load.
+string current_map_id
 # Mirrors /curr_navplan. 0 means no plan -- ids are epoch ms, so never 0.
 int64 current_navplan_id
 string current_navplan_status
+# Next waypoint of the current navplan (index into its waypoints), -1 when none.
+int32 navplan_waypoint_index
+int32 navplan_waypoint_count
+# Link to the C2 fleet server (robot_agent).
+string c2_status
+# Hash of the maps C2 synced into maps/c2/ ('' when none); C2 compares it with its own.
+string graph_maps_hash
 # Which locomotion drives the robot: Unitree's own or the HTX policies (goaway_locomotion_node).
 # Keeps the old value while a switch is running.
 string locomotion_policy
@@ -18,6 +29,8 @@ string locomotion_policy
 bool height_scan_lost
 
 # Enum navigation_state
+# Boot: waiting for the C2 handshake (or its bypass).
+string INITIALIZING=initializing
 string IDLE=idle
 string NAVIGATING=navigating
 string ERROR=error
@@ -69,3 +82,8 @@ string FAILED=failed
 # Enum locomotion_policy
 string UNITREE=unitree
 string HTX=htx
+
+# Enum c2_status
+string C2_CONNECTING=connecting
+string C2_CONNECTED=connected
+string C2_BYPASSED=bypassed

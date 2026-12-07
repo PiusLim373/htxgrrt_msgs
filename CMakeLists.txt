@@ -13,12 +13,15 @@ find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/HeightScan.msg"
-  "msg/QuadrupedMainStatus.msg"
+  "msg/RobotInfo.msg"
+  "msg/RobotMainStatus.msg"
   # Navigation plans (the C2 talks to both robots)
   "msg/NavigationPlan.msg"
+  "msg/NavigationPlanProgress.msg"
   "msg/Route.msg"
   "msg/RouteSegment.msg"
   "msg/Waypoint.msg"
+  "srv/MapSyncTrigger.srv"
   "srv/NavigationPlanTrigger.srv"
   "srv/RelocalizeTrigger.srv"
   "srv/RouteTrigger.srv"

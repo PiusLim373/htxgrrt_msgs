@@ -1,0 +1,9 @@
+# Replace maps/c2/ with these maps, downloaded from <base_url>/<map_id>.png and .yaml.
+# Nothing is downloaded when the folder already hashes to expected_hash.
+string base_url
+string[] map_ids
+string expected_hash
+---
+bool success
+string message
+string graph_maps_hash
