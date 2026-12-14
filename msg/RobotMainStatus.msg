@@ -27,6 +27,9 @@ string graph_maps_hash
 string locomotion_policy
 # HTX walk (Velocity) only: its terrain scan is missing or stale, so it walks as if on flat ground.
 bool height_scan_lost
+# Locomotion is in walking mode (Unitree balance stand / HTX Velocity), so a route can move it.
+# False during a locomotion switch, in UprightWalk, or with no fresh robot state.
+bool walking_enabled
 
 # Enum navigation_state
 # Boot: waiting for the C2 handshake (or its bypass).
